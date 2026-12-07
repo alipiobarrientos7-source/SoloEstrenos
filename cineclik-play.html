@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#041326">
   <title>CINECLIK PLAY | Tu película, a un solo clic</title>
   <meta name="description" content="Introduce tu código de acceso para ver tu película en CINECLIK PLAY.">
-  <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -82,7 +81,7 @@
     .player-wrap { display:none; margin-top:24px; }
     .player-wrap.visible { display:block; }
     .movie-title { font-size:1.2rem; font-weight:800; margin:0 0 14px; }
-    mux-player { display:block; width:100%; aspect-ratio:16/9; --media-object-fit:contain; --media-background-color:#050407; border:1px solid #07569a; border-radius:14px; overflow:hidden; }
+    #player-container iframe { display:block; width:100%; aspect-ratio:16/9; border:1px solid #07569a; border-radius:14px; overflow:hidden; background:#050407; }
     .note { color:#9bb8d7; font-size:.78rem; line-height:1.55; margin-top:18px; text-align:center; }
     footer { text-align:center; padding:22px; color:#8aa8c8; font-size:.78rem; border-top:1px solid rgba(7,86,154,.45); }
     @media (max-width:600px) {
@@ -181,13 +180,15 @@
         }
 
         movieTitle.textContent = data.titulo || "Tu película";
-        const player = document.createElement("mux-player");
-        player.setAttribute("playback-id", data.playbackId);
-        player.setAttribute("stream-type", "on-demand");
-        player.setAttribute("controls", "");
+        // Reproductor oficial alojado por Mux. El parámetro player=mux-player
+        // conserva la interfaz Mux Player dentro del iframe.
+        const player = document.createElement("iframe");
+        player.src = `https://player.mux.com/${encodeURIComponent(data.playbackId)}?player=mux-player&accent-color=%23fa50b5`;
+        player.title = data.titulo || "Reproductor de CINECLIK PLAY";
+        player.setAttribute("allow", "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen");
+        player.setAttribute("allowfullscreen", "");
         player.setAttribute("playsinline", "");
-        player.style.width = "100%";
-        player.style.aspectRatio = "16 / 9";
+        player.loading = "lazy";
         playerContainer.appendChild(player);
         playerWrap.classList.add("visible");
         showMessage("Código validado. ¡Que disfrutes tu película!", "success");
@@ -202,4 +203,5 @@
   </script>
 </body>
 </html>
+
 
